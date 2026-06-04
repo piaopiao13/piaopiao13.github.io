@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio · Frontend Engineer</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family:
+          'Inter', 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial,
+          sans-serif;
+        background: #f8f9fa;
+        color: #1a1a2e;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .container {
+        max-width: 780px;
+        width: 100%;
+        padding: 48px 24px;
+      }
+
+      /* Hero */
+      .hero {
+        text-align: center;
+        margin-bottom: 44px;
+      }
+      .hero .badge {
+        display: inline-block;
+        background: #e94560;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        padding: 4px 14px;
+        border-radius: 20px;
+        margin-bottom: 16px;
+      }
+      .hero h1 {
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        color: #1a1a2e;
+      }
+      .hero .tagline {
+        font-size: 16px;
+        color: #6b7280;
+        margin: 10px 0 6px;
+        font-weight: 400;
+      }
+      .hero .location {
+        font-size: 14px;
+        color: #9ca3af;
+      }
+      .hero .location::before {
+        content: '📍 ';
+      }
+
+      /* Nav links */
+      .nav-links {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+        margin: 22px 0 0;
+      }
+      .nav-links a {
+        color: #6b7280;
+        text-decoration: none;
+        font-size: 14px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 16px;
+        border-radius: 8px;
+        transition: all 0.2s;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+      }
+      .nav-links a:hover {
+        color: #e94560;
+        border-color: #e94560;
+        box-shadow: 0 2px 8px rgba(233, 69, 96, 0.1);
+      }
+
+      /* Section */
+      .section {
+        margin-bottom: 36px;
+      }
+      .section h2 {
+        font-size: 15px;
+        font-weight: 600;
+        color: #e94560;
+        letter-spacing: 2px;
+        margin-bottom: 16px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #f3f4f6;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .section h2::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: #e5e7eb;
+      }
+
+      /* Skills tags */
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .tag {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 13px;
+        color: #374151;
+        transition: all 0.2s;
+      }
+      .tag:hover {
+        border-color: #e94560;
+        color: #e94560;
+        box-shadow: 0 2px 8px rgba(233, 69, 96, 0.08);
+      }
+      .tag.learning {
+        opacity: 0.6;
+      }
+      .tag.learning::after {
+        content: ' (学习中)';
+        font-size: 11px;
+        color: #9ca3af;
+      }
+
+      /* Projects */
+      .project {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 20px 22px;
+        margin-bottom: 12px;
+        transition: all 0.2s;
+      }
+      .project:hover {
+        border-color: #d1d5db;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      }
+      .project h3 {
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      .project .tech {
+        font-size: 12px;
+        color: #9ca3af;
+        margin-bottom: 8px;
+      }
+      .project p {
+        font-size: 13px;
+        color: #6b7280;
+        line-height: 1.7;
+      }
+      .project .project-links {
+        margin-top: 10px;
+      }
+      .project .project-links a {
+        display: inline-block;
+        font-size: 13px;
+        color: #2563eb;
+        text-decoration: none;
+        margin-right: 16px;
+        transition: color 0.2s;
+      }
+      .project .project-links a:hover {
+        color: #e94560;
+        text-decoration: underline;
+      }
+
+      /* Footer */
+      .footer {
+        text-align: center;
+        font-size: 12px;
+        color: #9ca3af;
+        padding: 30px 0 10px;
+        border-top: 1px solid #e5e7eb;
+      }
+
+      /* Responsive */
+      @media (max-width: 500px) {
+        .container {
+          padding: 28px 16px;
+        }
+        .hero h1 {
+          font-size: 24px;
+        }
+        .nav-links {
+          gap: 8px 12px;
+        }
+        .nav-links a {
+          padding: 5px 12px;
+          font-size: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- ===== Hero ===== -->
+      <div class="hero">
+        <div class="badge">OPEN TO WORK</div>
+        <h1>Frontend Engineer</h1>
+        <div class="tagline">Vue · React · TypeScript · 全栈基础</div>
+        <div class="location">Shenzhen, China</div>
+        <div class="nav-links">
+          <a href="https://github.com/piaopiao13">🐙 GitHub</a>
+        </div>
+      </div>
+
+      <!-- ===== Skills ===== -->
+      <div class="section">
+        <h2>技术栈</h2>
+        <div class="tags">
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">JavaScript (ES6+)</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">Vue 3</span>
+          <span class="tag">Pinia</span>
+          <span class="tag">Element Plus</span>
+          <span class="tag">Vite</span>
+          <span class="tag learning">React</span>
+          <span class="tag">Chart.js</span>
+          <span class="tag">Git</span>
+          <span class="tag">C# / ASP.NET</span>
+          <span class="tag">SQL Server</span>
+          <span class="tag">PowerShell</span>
+          <span class="tag">Python</span>
+          <span class="tag">IIS / Windows Server</span>
+          <span class="tag">SPF/DKIM/DMARC</span>
+        </div>
+      </div>
+
+      <!-- ===== Projects ===== -->
+      <div class="section">
+        <h2>项目精选</h2>
+
+        <div class="project">
+          <h3>🧰 个人效率工具箱</h3>
+          <div class="tech">Vue 3 · Pinia · Element Plus · Chart.js · Vite</div>
+          <p>
+            独立设计开发的个人效率工具集，包含积分激励系统和决策计算器。采用 Vue
+            3 Composition API + Pinia 状态管理，Chart.js
+            可视化统计，支持可配置规则引擎与权重决策矩阵模型。
+          </p>
+          <div class="project-links">
+            <a href="https://github.com/piaopiao13/toolbox">📦 GitHub →</a>
+            <a href="https://piaopiao13.github.io/toolbox">🚀 在线体验 →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== About ===== -->
+      <div class="section">
+        <h2>关于本站</h2>
+        <div class="project" style="border: none; background: none; padding: 0">
+          <p style="font-size: 14px; line-height: 1.8; color: #6b7280">
+            本站用于展示个人作品与学习记录。项目持续更新中，欢迎通过 GitHub 交流与探讨。
+            目前专注于前端工程化方向，持续学习 React 与 TypeScript，致力于构建优秀的 Web 应用体验。
+          </p>
+        </div>
+      </div>
+
+      <!-- ===== Footer ===== -->
+      <div class="footer">&copy; 2026 · Built with ❤️</div>
+    </div>
+  </body>
+</html>
